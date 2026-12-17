@@ -31,178 +31,30 @@ const siteUrl = `${SITE.url}/`;
 const siteName = SITE.name;
 
 const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}#website`,
-      url: siteUrl,
-      name: siteName,
-      description: SITE.description,
-      inLanguage: SITE.language,
-      datePublished: SITE.datePublished,
-      dateModified: SITE.dateModified,
-      publisher: {
-        '@type': 'Organization',
-        '@id': `${siteUrl}#organization`,
-        name: SITE.owner,
-        url: siteUrl,
-        email: SITE.email,
-      },
+      "@type": "WebSite",
+      "@id": SITE.url + "/#website",
+      url: SITE.url + "/",
+      name: SITE.domain,
+      description: description,
     },
     {
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
+      "@type": "WebPage",
+      "@id": new URL(Astro.url.pathname, SITE.url).href + "#webpage",
+      url: new URL(Astro.url.pathname, SITE.url).href,
       name: title,
-      description,
-      isPartOf: { '@id': `${siteUrl}#website` },
-      inLanguage: SITE.language,
-      datePublished: SITE.datePublished,
-      dateModified: SITE.dateModified,
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: image,
-        width: OG_IMAGE_WIDTH,
-        height: OG_IMAGE_HEIGHT,
-        contentUrl: image,
-      },
-      breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+      description: description,
+      isPartOf: { "@id": SITE.url + "/#website" },
       about: {
-        '@type': 'Thing',
-        name: `${SITE.domain} premium domain`,
-        sameAs: siteUrl,
+        "@type": "Thing",
+        "@id": SITE.url + "/#domain",
+        name: SITE.domain,
+        description: description,
+        url: SITE.url + "/",
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonicalUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: siteUrl,
-        },
-      ],
-    },
-    {
-      '@type': 'Product',
-      '@id': `${siteUrl}#product`,
-      name: `${SITE.domain} Premium Domain`,
-      description:
-        'The exact-match, authoritative .com domain for the wearable robotic exoskeleton industry. Category-defining digital real estate positioned for the multi-billion-dollar exoskeleton revolution.',
-      url: siteUrl,
-      image: [image],
-      category: 'Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: siteName,
-      },
-      additionalProperty: [
-        { '@type': 'PropertyValue', name: 'Domain name', value: SITE.domain },
-        { '@type': 'PropertyValue', name: 'TLD', value: '.com' },
-        { '@type': 'PropertyValue', name: 'Category', value: 'Exact-match premium domain' },
-        { '@type': 'PropertyValue', name: 'Status', value: 'Available for acquisition' },
-        { '@type': 'PropertyValue', name: 'Industry', value: 'Wearable robotic exoskeletons' },
-      ],
-      offers: {
-        '@type': 'AggregateOffer',
-        availability: 'https://schema.org/InStock',
-        lowPrice: SITE.valuationLow,
-        highPrice: SITE.valuationHigh,
-        priceCurrency: 'USD',
-        offerCount: 1,
-        url: canonicalUrl,
-        priceValidUntil: SITE.priceValidUntil,
-        eligibleTransactionType: 'https://schema.org/Trade',
-        seller: {
-          '@type': 'Organization',
-          '@id': `${siteUrl}#organization`,
-          name: SITE.owner,
-          email: SITE.email,
-          url: siteUrl,
-        },
-        description: `Valuation range $${SITE.valuationLow.toLocaleString('en-US')}–$${SITE.valuationHigh.toLocaleString('en-US')}. Serious offers considered; flexible terms available.`,
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0.00',
-            currency: 'USD',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 1,
-              unitCode: 'DAY',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 0,
-              unitCode: 'DAY',
-            },
-          },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'US',
-          },
-        },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-          merchantReturnDays: 0,
-          applicableCountry: 'US',
-          name: 'No Returns',
-          description:
-            'Due to the nature of digital domain name assets, returns are not applicable after transfer. Escrow-backed transactions protect the buyer during transfer.',
-        },
-      },
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${siteUrl}#organization`,
-      name: SITE.owner,
-      alternateName: siteName,
-      url: siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: image,
-        width: OG_IMAGE_WIDTH,
-        height: OG_IMAGE_HEIGHT,
-      },
-      image,
-      sameAs: [
-        'https://github.com/Mrerg7',
-        `https://github.com/Mrerg7/wearableroboticexoskeletonscomv1`,
-      ],
-      areaServed: 'Worldwide',
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: SITE.email,
-        availableLanguage: 'English',
-      },
-    },
-    ...(faq.length > 0
-      ? [
-          {
-            '@type': 'FAQPage',
-            '@id': `${canonicalUrl}#faq`,
-            mainEntity: faq.map((item) => ({
-              '@type': 'Question',
-              name: item.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: item.answer,
-              },
-            })),
-          },
-        ]
-      : []),
   ],
 };
 ---
