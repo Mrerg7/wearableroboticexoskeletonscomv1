@@ -1,5 +1,4 @@
 /* TEAM */
-Owner: Desert Rich
 Contact: sales@desertrich.com
 Location: Phoenix, Arizona, USA
 
